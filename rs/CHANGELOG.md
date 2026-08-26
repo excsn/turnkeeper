@@ -14,9 +14,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 ### Fixed
-- `shutdown_graceful` could hang under load: the coordinator adopted a shutdown signal only via a biased `select!` branch that terminating workers could starve, then wedged on a blocking dispatch hand-off or on a leaked active-worker count from an undelivered dispatch. The coordinator now adopts the signal at the top of its loop, aborts an in-flight dispatch hand-off on shutdown, and reclaims undelivered dispatches. (Regression exposed by the 1.2.9 supervision fix.)
 
 ### Security
+
+## [1.2.12] - 2026-08-25
+
+### Fixed
+- The job history cache retained each archived job's `exec_fn`, keeping whatever the closure captured alive for the cache's TTL. Both archive sites (completion and `delete_job`) now swap in a shared no-op closure; history keeps metadata only.
+- TTL-expired history entries were never physically freed while the cache stayed under its capacity: expiry hid the value from reads but the entry kept its `Arc`. The cache now builds with one shard and always-on maintenance so expired archives are reclaimed.
+
+## [1.2.11] - 2026-07-12
+
+### Changed
+- Updated the `fibre` dependency.
+
+### Fixed
+- `shutdown_graceful` could hang under load: the coordinator adopted a shutdown signal only via a biased `select!` branch that terminating workers could starve, then wedged on a blocking dispatch hand-off or on a leaked active-worker count from an undelivered dispatch. The coordinator now adopts the signal at the top of its loop, aborts an in-flight dispatch hand-off on shutdown, and reclaims undelivered dispatches. (Regression exposed by the 1.2.9 supervision fix.)
 
 ## [1.2.10] - 2026-07-11
 

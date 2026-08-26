@@ -631,7 +631,8 @@ impl Coordinator {
           }
         }
 
-        if let Some(def) = completed_def_opt {
+        if let Some(mut def) = completed_def_opt {
+          def.exec_fn = crate::job::archived_exec_fn();
           self.state.job_history.insert(lineage_id, def, 1);
           debug!(%lineage_id, "Moved completed job to history cache.");
         }
@@ -1289,7 +1290,7 @@ impl Coordinator {
       }
     };
 
-    if let Some(def) = removed_def_opt {
+    if let Some(mut def) = removed_def_opt {
       if let Some(instance_id) = instance_id_to_remove_opt {
         self.state.instance_to_lineage.write().remove(&instance_id);
         if self.state.pq_type == PriorityQueueType::HandleBased {
@@ -1300,6 +1301,7 @@ impl Coordinator {
       self.state.cancellations.write().remove(&job_id);
       self.state.quarantined_jobs.write().remove(&job_id);
 
+      def.exec_fn = crate::job::archived_exec_fn();
       self.state.job_history.insert(job_id, def, 1);
       debug!(%job_id, "Explicitly deleted job from active definitions and archived it.");
       self.try_wake_timer();

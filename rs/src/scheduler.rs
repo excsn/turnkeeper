@@ -206,11 +206,12 @@ impl SchedulerBuilder {
       worker_handles.push(handle);
     }
 
-    // Keep completed jobs for 1 hour, check capacity, standard hasher
     let job_history = Arc::new(
       CacheBuilder::new()
-        .capacity(10_000) 
-        .time_to_live(Duration::from_secs(3600)) 
+        .shards(1)
+        .maintenance_chance(1)
+        .capacity(10_000)
+        .time_to_live(Duration::from_secs(3600))
         .build()
         .expect("Failed to build cache"),
     );

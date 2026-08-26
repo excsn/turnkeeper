@@ -39,6 +39,12 @@ pub(crate) type WorkerId = usize;
 pub type BoxedExecFn =
   Box<dyn Fn() -> Pin<Box<dyn Future<Output = bool> + Send + 'static>> + Send + Sync + 'static>;
 
+/// Stand-in `exec_fn` for archived definitions: history must not retain a caller closure.
+pub(crate) fn archived_exec_fn() -> Arc<BoxedExecFn> {
+  static NOOP: std::sync::OnceLock<Arc<BoxedExecFn>> = std::sync::OnceLock::new();
+  NOOP.get_or_init(|| Arc::new(Box::new(|| Box::pin(async { true })))).clone()
+}
+
 // --- Core Job Structures ---
 
 /// Represents the different ways a job can be scheduled.
