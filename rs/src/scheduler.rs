@@ -415,7 +415,7 @@ impl TurnKeeper {
   /// - [`QueryError::ResponseFailed`]: Coordinator failed to respond.
   /// - [`QueryError::JobNotFound`]: No job with the given ID exists.
   pub async fn get_job_details(&self, job_id: TKJobId) -> Result<JobDetails, QueryError> {
-    let (responder, response_rx) = oneshot();
+    let (responder, mut response_rx) = oneshot();
     let cmd = CoordinatorCommand::GetJobDetails { job_id, responder };
 
     self.cmd_tx.send(cmd).await.map_err(|_| QueryError::SchedulerShutdown)?;
@@ -432,7 +432,7 @@ impl TurnKeeper {
   /// - [`QueryError::SchedulerShutdown`]: Scheduler is not running.
   /// - [`QueryError::ResponseFailed`]: Coordinator failed to respond.
   pub async fn list_all_jobs(&self) -> Result<Vec<JobSummary>, QueryError> {
-    let (responder, response_rx) = oneshot();
+    let (responder, mut response_rx) = oneshot();
     let cmd = CoordinatorCommand::ListAllJobs { responder };
     self.cmd_tx.send(cmd).await.map_err(|_| QueryError::SchedulerShutdown)?;
     response_rx.recv().await.map_err(|_| QueryError::ResponseFailed)
@@ -470,7 +470,7 @@ impl TurnKeeper {
   /// - [`QueryError::ResponseFailed`]: Coordinator failed to respond.
   /// - [`QueryError::JobNotFound`]: No job with the given ID exists.
   pub async fn cancel_job(&self, job_id: TKJobId) -> Result<(), QueryError> {
-    let (responder, response_rx) = oneshot();
+    let (responder, mut response_rx) = oneshot();
     let cmd = CoordinatorCommand::CancelJob { job_id, responder };
     self.cmd_tx.send(cmd).await.map_err(|_| QueryError::SchedulerShutdown)?;
     response_rx.recv().await.map_err(|_| QueryError::ResponseFailed)? // Unpack inner Result
@@ -502,7 +502,7 @@ impl TurnKeeper {
     schedule: Option<Schedule>,
     max_retries: Option<MaxRetries>,
   ) -> Result<(), QueryError> {
-    let (responder, response_rx) = oneshot();
+    let (responder, mut response_rx) = oneshot();
     let update_data = JobUpdateData { schedule, max_retries };
     let cmd = CoordinatorCommand::UpdateJob {
       job_id,
@@ -534,7 +534,7 @@ impl TurnKeeper {
   /// - [`QueryError::TriggerFailedJobScheduled`]: The job already has an instance scheduled or running.
   /// - [`QueryError::TriggerFailed`]: Internal error during trigger.
   pub async fn trigger_job_now(&self, job_id: TKJobId) -> Result<(), QueryError> {
-    let (responder, response_rx) = oneshot();
+    let (responder, mut response_rx) = oneshot();
     let cmd = CoordinatorCommand::TriggerJobNow { job_id, responder };
     self.cmd_tx.send(cmd).await.map_err(|_| QueryError::SchedulerShutdown)?;
     response_rx.recv().await.map_err(|_| QueryError::ResponseFailed)? // Unpack inner Result
@@ -550,7 +550,7 @@ impl TurnKeeper {
   /// - [`QueryError::ResponseFailed`]: Coordinator failed to respond.
   /// - [`QueryError::JobNotFound`]: No job with the given ID exists.
   pub async fn delete_job(&self, job_id: TKJobId) -> Result<(), QueryError> {
-    let (responder, response_rx) = oneshot();
+    let (responder, mut response_rx) = oneshot();
     let cmd = CoordinatorCommand::DeleteJob { job_id, responder };
     self.cmd_tx.send(cmd).await.map_err(|_| QueryError::SchedulerShutdown)?;
     response_rx.recv().await.map_err(|_| QueryError::ResponseFailed)?
