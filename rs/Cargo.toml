@@ -11,6 +11,7 @@ homepage = "https://github.com/excsn/turnkeeper"
 license = "MPL-2.0"
 keywords = ["scheduler", "job", "cron", "recurring", "task"]
 categories = ["asynchronous", "concurrency", "date-and-time", "network-programming", "web-programming"]
+include = ["/src/**", "/examples/**", "/tests/**", "/README.md", "/API_REFERENCE.md", "/CHANGELOG.md"]
 
 [dependencies]
 chrono = { version = "^0.4", features = ["serde"] }
