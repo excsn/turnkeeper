@@ -17,6 +17,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+## [1.2.13] - 2026-11-27
+
+### Changed
+- Updated the `cron`, `fibre` and `parking_lot` dependencies.
+
 ## [1.2.12] - 2026-08-25
 
 ### Fixed

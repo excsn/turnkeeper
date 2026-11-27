@@ -55,7 +55,7 @@ tracing = "0.1"
 tracing-subscriber = { version = "0.3", features = ["env-filter"] }
 
 # Optional dependencies controlled by features:
-# cron = { version = "0.12", optional = true } # Needed by "cron_schedule" feature
+# cron = { version = "0.17", optional = true } # Needed by "cron_schedule" feature
 # priority-queue = { version = "2", optional = true } # Needed by "priority_queue_handle_based" feature (default)
 # serde = { version = "1.0", features = ["derive"], optional = true } # Needed by "serde" feature
 ```
