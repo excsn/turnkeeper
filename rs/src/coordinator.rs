@@ -22,7 +22,6 @@ use tokio::sync::watch;
 use tokio::task::JoinHandle;
 use tokio::time::sleep;
 use tracing::{debug, error, info, trace, warn};
-use uuid::Uuid;
 
 type JobDispatchTuple = (InstanceId, TKJobId, DateTime<Utc>);
 
@@ -413,7 +412,7 @@ impl Coordinator {
       let mut i_to_l_map = self.state.instance_to_lineage.write();
 
       // Determine instance ID only if scheduling needed
-      let first_instance_id = request.next_run.map(|_| Uuid::new_v4());
+      let first_instance_id = request.next_run.map(|_| InstanceId::new());
 
       let definition = JobDefinition {
         request, // Consumed here
@@ -569,7 +568,7 @@ impl Coordinator {
               def.request.retry_count = updated_retry_count;
               def.request.next_run = Some(next_run_time);
 
-              let new_instance_id = Uuid::new_v4();
+              let new_instance_id = InstanceId::new();
               new_instance_id_opt = Some(new_instance_id);
               def.current_instance_id = Some(new_instance_id);
               self
@@ -752,7 +751,7 @@ impl Coordinator {
     }
 
     // 5. Compute & enqueue the new instance
-    let new_instance_id = Uuid::new_v4();
+    let new_instance_id = InstanceId::new();
     let next_run_opt = {
       let mut defs = self.state.job_definitions.write();
       let def = defs.get_mut(&job_id).unwrap(); // safe: we know it exists
@@ -852,7 +851,7 @@ impl Coordinator {
     // ------------------------------------------------------------------
     // PHASE 3: WRITE & SCHEDULE (Sync + Async Push)
     // ------------------------------------------------------------------
-    let new_instance_id = Uuid::new_v4();
+    let new_instance_id = InstanceId::new();
     let trigger_time = Utc::now();
 
     {
@@ -1216,7 +1215,7 @@ impl Coordinator {
     // cancelled run. Reference from the cancelled run's time (or now, if it was overdue).
     let now = Utc::now();
     let reference = old_next_run.map_or(now, |t| t.max(now));
-    let new_instance_id = Uuid::new_v4();
+    let new_instance_id = InstanceId::new();
     let next_run_opt = {
       let mut definitions = self.state.job_definitions.write();
       match definitions.get_mut(&job_id) {

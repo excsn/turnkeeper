@@ -20,7 +20,6 @@ use turnkeeper::{
   InstanceId, // Import ID types
   JobContext,
 };
-use uuid::Uuid; // For checking against nil UUID
 
 #[tokio::test]
 async fn test_job_context_access() {
@@ -113,7 +112,7 @@ async fn test_job_context_access() {
       // InstanceId is generated internally, just check it's not nil/default
       assert_ne!(
         ctx.instance_id,
-        Uuid::nil(),
+        InstanceId::nil(),
         "Captured InstanceId should not be nil"
       );
       tracing::info!(
@@ -194,7 +193,7 @@ async fn test_job_context_differs_across_runs() {
     // Check InstanceId is not nil
     assert_ne!(
       ctx.instance_id,
-      Uuid::nil(),
+      InstanceId::nil(),
       "InstanceId was nil on run {}",
       i + 1
     );

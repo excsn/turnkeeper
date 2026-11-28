@@ -12,7 +12,6 @@ use std::time::Duration as StdDuration;
 use crate::common::{build_scheduler, job_exec_flag, setup_tracing};
 use chrono::{Duration as ChronoDuration, Utc};
 use turnkeeper::{job::TKJobRequest, scheduler::PriorityQueueType, QueryError, Schedule};
-use uuid::Uuid;
 
 /// Verifies that calling `delete_job` removes the definition from active
 /// memory, making it impossible to trigger, while keeping its record in history.

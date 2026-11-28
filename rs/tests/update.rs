@@ -20,7 +20,7 @@ use turnkeeper::{
   QueryError,
   TurnKeeper,
 };
-use uuid::Uuid;
+use turnkeeper::TKJobId;
 
 #[tokio::test]
 async fn test_update_job_schedule_success() {
@@ -144,7 +144,7 @@ async fn test_update_job_wrong_pq_type() {
 async fn test_update_job_not_found() {
   setup_tracing();
   let scheduler = build_scheduler(1, PriorityQueueType::HandleBased).unwrap();
-  let non_existent_id = Uuid::new_v4();
+  let non_existent_id = TKJobId::new();
 
   let result = scheduler
     .update_job(non_existent_id, Some(Schedule::Never), Some(3))

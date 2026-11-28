@@ -16,7 +16,7 @@ use turnkeeper::{
   job_fn, // Use the macro
   scheduler::PriorityQueueType,
 };
-use uuid::Uuid;
+use turnkeeper::TKJobId;
 
 #[tokio::test]
 async fn test_trigger_job_success() {
@@ -71,7 +71,7 @@ async fn test_trigger_job_success() {
 async fn test_trigger_job_not_found() {
   setup_tracing();
   let scheduler = build_scheduler(1, PriorityQueueType::BinaryHeap).unwrap();
-  let non_existent_id = Uuid::new_v4();
+  let non_existent_id = TKJobId::new();
 
   let result = scheduler.trigger_job_now(non_existent_id).await;
 

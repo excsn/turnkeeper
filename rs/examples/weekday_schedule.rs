@@ -13,7 +13,7 @@ use std::time::Duration as StdDuration;
 use parking_lot::Mutex;
 use tracing::{error, info, warn};
 use turnkeeper::{job::TKJobRequest, scheduler::PriorityQueueType, TurnKeeper};
-use uuid::Uuid;
+use turnkeeper::TKJobId;
 
 // Helper to find the next occurrence of a specific time today or tomorrow
 fn schedule_in_near_future(plus_seconds: u32) -> Vec<(Weekday, NaiveTime)> {
@@ -38,7 +38,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
   // --- Shared State ---
   // Store job IDs with names for later retrieval/cancellation
-  let job_ids = Arc::new(Mutex::new(HashMap::<String, Uuid>::new()));
+  let job_ids = Arc::new(Mutex::new(HashMap::<String, TKJobId>::new()));
   let job_run_count = Arc::new(AtomicUsize::new(0));
 
   // --- Job 1 (Scheduled to run soon) ---

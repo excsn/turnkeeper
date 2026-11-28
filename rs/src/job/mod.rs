@@ -12,17 +12,17 @@ use chrono::{DateTime, Datelike, Duration as ChronoDuration, NaiveTime, Utc, Wee
 #[cfg(feature = "cron_schedule")]
 use cron::Schedule as CronSchedule;
 use tracing::warn;
-use uuid::Uuid;
+use xs_foundation::id::uuid4::Uuid4;
 
 // --- Public Type Aliases ---
 
 /// Type alias for the unique identifier of a job lineage (a TurnKeeper job definition).
 /// Uses UUID v4.
-pub type TKJobId = Uuid;
+pub type TKJobId = Uuid4;
 
 /// Type alias for the unique identifier of a specific scheduled instance of a job.
 /// Uses UUID v4.
-pub type InstanceId = Uuid;
+pub type InstanceId = Uuid4;
 
 pub type MaxRetries = u32;
 

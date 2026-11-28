@@ -260,8 +260,8 @@ let job_fn = job_fn! { // Macro simplifies boxing/pinning
 
 ## IDs
 
-*   `TKJobId = uuid::Uuid`: Identifies a job lineage (the definition). Returned by `add_job` methods. Used in `cancel_job`, `update_job`, `trigger_job_now`, `get_job_details`.
-*   `InstanceId = uuid::Uuid`: Identifies a specific scheduled *instance* of a job in the queue or executing. Seen in internal logs, `JobContext`, and `JobDetails.next_run_instance`.
+*   `TKJobId = xs_foundation::id::uuid4::Uuid4`: Identifies a job lineage (the definition). Returned by `add_job` methods. Used in `cancel_job`, `update_job`, `trigger_job_now`, `get_job_details`.
+*   `InstanceId = xs_foundation::id::uuid4::Uuid4`: Identifies a specific scheduled *instance* of a job in the queue or executing. Seen in internal logs, `JobContext`, and `JobDetails.next_run_instance`.
 
 ## Job Context (`job_context` feature)
 

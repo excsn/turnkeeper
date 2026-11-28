@@ -23,7 +23,6 @@ use tokio::runtime::Handle;
 use tokio::sync::watch;
 use tokio::task::JoinHandle;
 use tracing::{error, info, warn};
-use uuid::Uuid;
 
 const DEFAULT_CHANNEL_BOUND: usize = 128; // For staging and command channels
 const DEFAULT_JOB_DISPATCH_BOUND: usize = 1; // For coordinator -> worker job dispatch
@@ -299,7 +298,7 @@ impl TurnKeeper {
     F: Fn() -> Pin<Box<dyn Future<Output = bool> + Send + 'static>> + Send + Sync + 'static,
   {
     // *** Generate ID before sending ***
-    let lineage_id = Uuid::new_v4();
+    let lineage_id = TKJobId::new();
     let boxed_fn = Arc::new(Box::new(exec_fn) as BoxedExecFn);
     self
       .metrics
@@ -343,7 +342,7 @@ impl TurnKeeper {
     F: Fn() -> Pin<Box<dyn Future<Output = bool> + Send + 'static>> + Send + Sync + 'static,
   {
     // *** Generate ID before sending ***
-    let lineage_id = Uuid::new_v4();
+    let lineage_id = TKJobId::new();
     let boxed_fn = Arc::new(Box::new(exec_fn) as BoxedExecFn);
     self
       .metrics
@@ -387,7 +386,7 @@ impl TurnKeeper {
     F: Fn() -> Pin<Box<dyn Future<Output = bool> + Send + 'static>> + Send + Sync + 'static,
   {
     // *** Generate ID before sending ***
-    let lineage_id = Uuid::new_v4();
+    let lineage_id = TKJobId::new();
     let boxed_fn = Arc::new(Box::new(exec_fn) as BoxedExecFn);
     self
       .metrics

@@ -29,6 +29,7 @@
 //!
 //! ```no_run
 //! use turnkeeper::{
+//!     TKJobId,
 //!     TurnKeeper,
 //!     job::{TKJobRequest, Schedule}, // Import Schedule if using directly
 //!     scheduler::PriorityQueueType
@@ -37,7 +38,6 @@
 //! use std::time::Duration as StdDuration;
 //! use std::sync::atomic::{AtomicUsize, Ordering};
 //! use std::sync::Arc;
-//! use uuid::Uuid; // Import Uuid if storing IDs
 //!
 //! #[tokio::main]
 //! async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -52,7 +52,7 @@
 //!     println!("Scheduler built.");
 //!
 //!     let job_counter = Arc::new(AtomicUsize::new(0));
-//!     let job_id_store = Arc::new(parking_lot::Mutex::new(None::<Uuid>));
+//!     let job_id_store = Arc::new(parking_lot::Mutex::new(None::<TKJobId>));
 //!
 //!     // --- Add a job (Example using WeekdayTimes via helper) ---
 //!     let mut job_req = TKJobRequest::from_week_day(
