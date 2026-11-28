@@ -8,17 +8,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 ### Changed
-- `TKJobId` and `InstanceId` are now `xs_foundation::id::uuid4::Uuid4` instead of `uuid::Uuid`; use `TKJobId::new()` and `TKJobId::nil()` in place of `Uuid::new_v4()` and `Uuid::nil()`.
 
 ### Deprecated
 
 ### Removed
-- The `uuid` dependency.
-- The optional `tracing-subscriber` dependency and its implicit `tracing-subscriber` feature, which no library code used.
 
 ### Fixed
 
 ### Security
+
+## [1.3.0] - 2026-11-27
+
+### Changed
+- `TKJobId` and `InstanceId` are now `xs_foundation::id::uuid4::Uuid4` instead of `uuid::Uuid`; use `TKJobId::new()` and `TKJobId::nil()` in place of `Uuid::new_v4()` and `Uuid::nil()`.
+
+### Removed
+- The `uuid` dependency.
+- The optional `tracing-subscriber` dependency and its implicit `tracing-subscriber` feature, which no library code used.
 
 ## [1.2.13] - 2026-11-27
 

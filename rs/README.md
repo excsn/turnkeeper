@@ -45,7 +45,7 @@ Add TurnKeeper and its core dependencies to your `Cargo.toml`. Select features a
 
 ```toml
 [dependencies]
-turnkeeper = { version = "1.2", features = ["full"] } # Use "full" or select features individually
+turnkeeper = { version = "1.3", features = ["full"] } # Use "full" or select features individually
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "time"] } # Or features needed by your app
 chrono = { version = "0.4", features = ["serde"] } # If using serde feature
 
